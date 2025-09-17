@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Criar Ícone</title>
+    <style>
+        .icon {
+            width: 256px;
+            height: 256px;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 32px rgba(37, 99, 235, 0.3);
+            margin: 20px;
+            position: relative;
+        }
+        .cross {
+            width: 80px;
+            height: 80px;
+            position: relative;
+        }
+        .cross::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 20px;
+            height: 80px;
+            background: white;
+            transform: translateX(-50%);
+            border-radius: 10px;
+        }
+        .cross::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 80px;
+            height: 20px;
+            background: white;
+            transform: translateY(-50%);
+            border-radius: 10px;
+        }
+        .stethoscope {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            font-size: 24px;
+            color: white;
+            opacity: 0.8;
+        }
+        .document {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 30px;
+            height: 40px;
+            background: white;
+            border-radius: 4px;
+            opacity: 0.9;
+        }
+        .document::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 6px;
+            right: 6px;
+            height: 2px;
+            background: #2563eb;
+            border-radius: 1px;
+        }
+        .document::after {
+            content: '';
+            position: absolute;
+            top: 16px;
+            left: 6px;
+            right: 6px;
+            height: 2px;
+            background: #2563eb;
+            border-radius: 1px;
+            box-shadow: 0 6px 0 #2563eb, 0 12px 0 #2563eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="icon">
+        <div class="cross"></div>
+        <div class="document"></div>
+        <div class="stethoscope">🩺</div>
+    </div>
+
+    <canvas id="canvas" width="256" height="256" style="display: none;"></canvas>
+
+    <script>
+        // Converter para canvas e depois para PNG
+        function createIcon() {
+            const canvas = document.getElementById('canvas');
+            const ctx = canvas.getContext('2d');
+
+            // Criar gradiente
+            const gradient = ctx.createLinearGradient(0, 0, 256, 256);
+            gradient.addColorStop(0, '#2563eb');
+            gradient.addColorStop(1, '#1d4ed8');
+
+            // Desenhar fundo
+            ctx.fillStyle = gradient;
+            ctx.roundRect(0, 0, 256, 256, 20);
+            ctx.fill();
+
+            // Desenhar cruz
+            ctx.fillStyle = 'white';
+            // Barra vertical
+            ctx.roundRect(118, 88, 20, 80, 10);
+            ctx.fill();
+            // Barra horizontal
+            ctx.roundRect(88, 118, 80, 20, 10);
+            ctx.fill();
+
+            // Desenhar documento
+            ctx.fillStyle = 'white';
+            ctx.globalAlpha = 0.9;
+            ctx.roundRect(206, 20, 30, 40, 4);
+            ctx.fill();
+
+            // Linhas do documento
+            ctx.fillStyle = '#2563eb';
+            ctx.fillRect(212, 28, 18, 2);
+            ctx.fillRect(212, 34, 18, 2);
+            ctx.fillRect(212, 40, 18, 2);
+            ctx.fillRect(212, 46, 12, 2);
+
+            // Download
+            const link = document.createElement('a');
+            link.download = 'icon.png';
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+
+        // Polyfill para roundRect se não existir
+        if (!CanvasRenderingContext2D.prototype.roundRect) {
+            CanvasRenderingContext2D.prototype.roundRect = function(x, y, width, height, radius) {
+                this.beginPath();
+                this.moveTo(x + radius, y);
+                this.lineTo(x + width - radius, y);
+                this.quadraticCurveTo(x + width, y, x + width, y + radius);
+                this.lineTo(x + width, y + height - radius);
+                this.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+                this.lineTo(x + radius, y + height);
+                this.quadraticCurveTo(x, y + height, x, y + height - radius);
+                this.lineTo(x, y + radius);
+                this.quadraticCurveTo(x, y, x + radius, y);
+                this.closePath();
+            };
+        }
+
+        setTimeout(createIcon, 1000);
+    </script>
+</body>
+</html>

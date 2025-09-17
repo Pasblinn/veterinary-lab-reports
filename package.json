@@ -1,0 +1,110 @@
+{
+  "name": "gestor-laudos-veterinaria",
+  "version": "1.0.0",
+  "description": "Sistema de Gestão de Laudos Laboratoriais para Clínica Veterinária",
+  "main": "dist/electron/main.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:vite\" \"npm run dev:electron\"",
+    "dev:vite": "vite",
+    "dev:electron": "wait-on http://localhost:5173 && cross-env NODE_ENV=development electron .",
+    "build": "npm run build:renderer && npm run build:main && electron-builder",
+    "build-win": "npm run build:renderer && npm run build:main && electron-builder --win",
+    "build-win-safe": "node build-sem-wine.js",
+    "build-win-portable": "npm run build:renderer && npm run build:main && electron-builder --win portable",
+    "build:renderer": "vite build",
+    "build:main": "tsc -p tsconfig.main.json",
+    "preview": "vite preview",
+    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+    "typecheck": "tsc --noEmit",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "keywords": [
+    "veterinaria",
+    "laudos",
+    "laboratorio",
+    "electron",
+    "desktop"
+  ],
+  "author": "Gestor de Laudos",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.4",
+    "@types/react": "^18.2.66",
+    "@types/react-dom": "^18.2.22",
+    "@typescript-eslint/eslint-plugin": "^7.2.0",
+    "@typescript-eslint/parser": "^7.2.0",
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.4.19",
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3",
+    "electron": "^29.4.6",
+    "electron-builder": "^24.13.3",
+    "eslint": "^8.57.0",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-react-refresh": "^0.4.6",
+    "postcss": "^8.4.38",
+    "tailwindcss": "^3.4.3",
+    "typescript": "^5.2.2",
+    "vite": "^5.2.0",
+    "vite-plugin-electron": "^0.28.6",
+    "wait-on": "^7.2.0"
+  },
+  "dependencies": {
+    "@types/xlsx": "^0.0.35",
+    "better-sqlite3": "^9.4.3",
+    "date-fns": "^3.6.0",
+    "lucide-react": "^0.363.0",
+    "puppeteer": "^22.5.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-hook-form": "^7.51.1",
+    "react-router-dom": "^6.22.3",
+    "xlsx": "^0.18.5",
+    "zustand": "^4.5.2"
+  },
+  "build": {
+    "appId": "com.clinica.gestor-laudos",
+    "productName": "Gestor de Laudos - Clínica Veterinária",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "node_modules/**/*",
+      "assets/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "signAndEditExecutable": false,
+      "verifyUpdateCodeSignature": false,
+      "requestedExecutionLevel": "requireAdministrator"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "allowElevation": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": false,
+      "artifactName": "${productName}-Instalador.${ext}",
+      "differentialPackage": false
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-Portable.${ext}"
+    }
+  }
+}
