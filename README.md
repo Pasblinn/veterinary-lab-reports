@@ -9,7 +9,7 @@ This project was created with love to help my mother, who is a veterinarian, org
 ## 🚀 Quick Start
 
 ### Option 1: Download the Installer (Windows)
-**👆 [Click here to download the Windows installer](https://github.com/pasblinn/laudo/releases/latest/download/Gestor%20de%20Laudos%20-%20Cl%C3%ADnica%20Veterin%C3%A1ria-Instalador-Simples.exe)**
+**👆 [Click here to download the Windows installer](https://github.com/pasblinn/veterinary-lab-reports/releases/latest/download/Gestor%20de%20Laudos%20-%20Cl%C3%ADnica%20Veterin%C3%A1ria-Instalador-Simples.exe)**
 
 *Note: The installer is about 126MB and includes everything needed to run the application.*
 
@@ -22,8 +22,8 @@ This project was created with love to help my mother, who is a veterinarian, org
 #### Installation Steps
 ```bash
 # Clone the repository
-git clone https://github.com/pasblinn/laudo.git
-cd laudo
+git clone https://github.com/pasblinn/veterinary-lab-reports.git
+cd veterinary-lab-reports
 
 # Install dependencies
 npm install
@@ -148,7 +148,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## 📞 Support
 
 If you encounter any issues or have questions:
-1. Check the [Issues](https://github.com/pasblinn/laudo/issues) page
+1. Check the [Issues](https://github.com/pasblinn/veterinary-lab-reports/issues) page
 2. Create a new issue with detailed information
 3. Contact: pablosotomaior@live.com
 
